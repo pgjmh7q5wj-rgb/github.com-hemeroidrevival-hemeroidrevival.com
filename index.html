@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hemeroid Revival Band | Punk kapela Praha</title>
+<meta name="description" content="Pražská punk kapela od 2019. Classic punk v duchu Sex Pistols a The Clash. Koncerty, diskografie, booking.">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Barlow+Condensed:wght@400;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #080808;
+  --paper: #f0ece2;
+  --red: #d90000;
+  --yellow: #f0d000;
+  --grey: #111;
+  --mid: #1e1e1e;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'Courier Prime', monospace;
+  overflow-x: hidden;
+}
+
+/* grain overlay */
+body::after {
+  content:''; position:fixed; inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  pointer-events:none; z-index:9000; opacity:0.45; mix-blend-mode:overlay;
+}
+
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:500;
+  height:56px; display:flex; align-items:center; justify-content:space-between;
+  padding:0 48px;
+  background:rgba(8,8,8,0.96);
+  border-bottom:2px solid var(--red);
+  backdrop-filter:blur(8px);
+}
+.nav-brand {
+  font-family:'Black Han Sans',sans-serif;
+  font-size:.95rem; letter-spacing:4px; color:var(--red); text-transform:uppercase;
+}
+.nav-links { display:flex; gap:32px; list-style:none; }
+.nav-links a {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:.82rem; letter-spacing:3px; text-transform:uppercase;
+  color:#555; text-decoration:none; transition:color .15s;
+}
+.nav-links a:hover, .nav-links a.active { color:var(--paper); }
+.nav-social { display:flex; gap:14px; }
+.nav-social a {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:.72rem; letter-spacing:2px; text-transform:uppercase;
+  color:#3a3a3a; text-decoration:none; padding:5px 0;
+  border-bottom:1px solid transparent; transition:all .15s;
+}
+.nav-social a:hover { color:var(--red); border-bottom-color:var(--red); }
+
+/* ── HERO ── */
+#hero {
+  min-height:100vh; position:relative; overflow:hidden;
+  display:flex; align-items:flex-end;
+}
+.hero-bg {
+  position:absolute; inset:0;
+  background:
+    linear-gradient(135deg, #080808 0%, #080808 50%, #1a1a1a 100%);
+}
+.hero-bg::after {
+  content:'';
+  position:absolute; inset:0;
+  background: linear-gradient(125deg, transparent 30%, rgba(60,60,60,0.25) 60%, rgba(80,80,80,0.15) 100%);
+}
+
+/* red diagonal slice */
+.hero-slice {
+  position:absolute; top:0; right:0; bottom:0; width:6px;
+  background:var(--red); z-index:2;
+}
+
+.hero-overlay { display:none; }
+
+.hero-content {
+  position:relative; z-index:3;
+  padding:0 60px 80px;
+  max-width:820px;
+}
+.hero-eyebrow {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:.78rem; letter-spacing:6px; text-transform:uppercase;
+  color:var(--red); margin-bottom:20px;
+  display:flex; align-items:center; gap:14px;
+}
+.hero-eyebrow::before { content:''; display:block; width:28px; height:1px; background:var(--red); }
+
+h1 {
+  font-family:'Black Han Sans',sans-serif;
+  font-size:clamp(3.8rem,10vw,9.5rem);
+  text-transform:uppercase; line-height:.86; letter-spacing:-3px;
+}
+h1 em { font-style:normal; color:var(--red); }
+h1 small { font-size:.38em; color:#2a2a2a; letter-spacing:6px; display:block; margin-top:8px; }
+
+.hero-tagline {
+  margin-top:28px; font-size:.9rem; line-height:1.7; color:#666; max-width:360px;
+}
+.hero-tagline strong { color:var(--paper); }
+
+.hero-cta { margin-top:44px; display:flex; gap:12px; flex-wrap:wrap; }
+
+.btn {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:.82rem; letter-spacing:3px; text-transform:uppercase;
+  padding:13px 30px; text-decoration:none; display:inline-block;
+  cursor:pointer; border:none; transition:all .12s;
+}
+.btn-primary { background:var(--red); color:var(--paper); }
+.btn-primary:hover { background:#ff0000; }
+.btn-outline { background:transparent; border:1px solid #333; color:#666; }
+.btn-outline:hover { border-color:var(--paper); color:var(--paper); }
+
+/* scroll hint */
+.scroll-hint {
+  position:absolute; bottom:28px; right:60px; z-index:3;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:.68rem; letter-spacing:4px; text-transform:uppercase; color:#333;
+  display:flex; align-items:center; gap:10px; writing-mode:vertical-rl;
+}
+.scroll-hint::before { content:''; display:block; width:1px; height:40px; background:#222; }
+
+/* ── TAPE ── */
+.tape { background:var(--yellow); padding:10px 0; overflow:hidden; }
+.tape-track { display:inline-block; animation:tape 18s linear infinite; white-space:nowrap; }
+.tape span {
+  font-family:'Black Han Sans',sans-serif;
+  font-size:.72rem; letter-spacing:5px; text-transform:uppercase;
+  color:var(--ink); margin:0 22px;
+}
+@keyframes tape { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ── SHARED SECTION ── */
+section { padding:96px 60px; }
+.s-label {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:.72rem; letter-spacing:6px; text-transform:uppercase;
+  color:var(--red); margin-bottom:10px;
+}
+.s-label::before { content:'// '; opacity:.35; }
+h2 {
+  font-family:'Black Han Sans',sans-serif;
+  font-size:clamp(2.2rem,5vw,4.5rem);
+  text-transform:uppercase; line-height:1; letter-spacing:-1px; margin-bottom:48px;
+}
+.rule { width:44px; height:3px; background:var(--red); margin-bottom:48px; }
+
+/* ── BIO ── */
+#bio { background:var(--grey); }
+.bio-layout { display:grid; grid-template-columns:1fr 380px; gap:72px; align-items:start; }
+.bio-body p { font-size:.97rem; line-height:1.9; color:#777; margin-bottom:18px; }
+.bio-body p strong { color:var(--paper); }
+.bio-body blockquote {
+  border-left:3px solid var(--red); padding:18px 22px; margin:28px 0;
+  background:rgba(217,0,0,.04); font-style:italic; color:#aaa; font-size:1rem; line-height:1.7;
+}
+.bio-photo {
+  position:relative; overflow:hidden;
+}
+.bio-photo img {
+  width:100%; display:block;
+  filter:grayscale(20%) contrast(1.1);
+  transition:filter .4s;
+}
+.bio-photo:hover img { filter:grayscale(0%) contrast(1.05); }
+.bio-photo::after {
+  content:'KAPELA';
+  position:absolute; bottom:16px; right:16px;
+  font-family:'Black Han Sans',sans-serif;
+  font-size:.65rem; letter-spacing:4px; color:rgba(255,255,255,.2);
+}
+
+/* ── MUSIC ── */
+#music { background:var(--ink); }
+.music-layout { display:grid; grid-template-columns:1fr 1fr; gap:4px; }
+.album-card { background:var(--grey); padding:40px; position:relative; overflow:hidden; }
+.album-card::before {
+  content:attr(data-year); position:absolute; right:-10px; bottom:-20px;
+  font-family:'Black Han Sans',sans-serif; font-size:8rem; color:rgba(255,255,255,.025);
+  user-select:none; line-height:1;
+}
+.album-label { font-family:'Barlow Condensed',sans-serif; font-size:.68rem; letter-spacing:5px; text-transform:uppercase; color:#3a3a3a; margin-bottom:22px; }
+.album-title { font-family:'Black Han Sans',sans-serif; font-size:2rem; text-transform:uppercase; letter-spacing:-1px; margin-bottom:30px; }
+.tracklist { list-style:none; }
+.track { display:flex; align-items:baseline; gap:14px; padding:11px 0; border-bottom:1px solid #1a1a1a; transition:padding-left .15s; cursor:default; }
+.track:hover { padding-left:6px; }
+.track:hover .tnum { color:var(--red); }
+.tnum { font-family:'Barlow Condensed',sans-serif; font-size:.68rem; letter-spacing:2px; color:#2a2a2a; width:22px; flex-shrink:0; transition:color .15s; }
+.tname { flex:1; font-family:'Barlow Condensed',sans-serif; font-size:1rem; letter-spacing:2px; text-transform:uppercase; }
+.tdur { font-size:.75rem; color:#3a3a3a; letter-spacing:1px; }
+.streaming-links { margin-top:26px; display:flex; gap:10px; flex-wrap:wrap; }
+.stream-btn {
+  font-family:'Barlow Condensed',sans-serif; font-size:.68rem; letter-spacing:2px; text-transform:uppercase;
+  padding:8px 15px; border:1px solid #222; color:#4a4a4a; text-decoration:none; transition:all .12s;
+}
+.stream-btn:hover { border-color:var(--paper); color:var(--paper); }
+
+/* ── GIGS ── */
+#gigs { background:var(--grey); }
+.gig {
+  display:grid; grid-template-columns:90px 1fr 160px 110px;
+  gap:24px; align-items:center;
+  padding:22px 24px; border-bottom:1px solid #1a1a1a;
+  position:relative; transition:background .12s;
+}
+.gig:first-of-type { border-top:1px solid #1a1a1a; }
+.gig:hover { background:rgba(217,0,0,.04); }
+.gig.upcoming::before { content:''; position:absolute; left:-1px; top:20%; height:60%; width:3px; background:var(--red); }
+.gdate-day { font-family:'Black Han Sans',sans-serif; font-size:2.6rem; color:var(--red); line-height:1; }
+.gdate-rest { font-family:'Barlow Condensed',sans-serif; font-size:.7rem; letter-spacing:3px; text-transform:uppercase; color:#3a3a3a; margin-top:2px; }
+.gname { font-family:'Barlow Condensed',sans-serif; font-size:1.1rem; letter-spacing:2px; text-transform:uppercase; margin-bottom:4px; }
+.gvenue { font-size:.78rem; color:#444; letter-spacing:1px; }
+.gcity { font-family:'Barlow Condensed',sans-serif; font-size:.82rem; letter-spacing:3px; text-transform:uppercase; color:#444; text-align:right; }
+.gticket { text-align:right; }
+.ticket-link {
+  font-family:'Barlow Condensed',sans-serif; font-size:.72rem; letter-spacing:2px; text-transform:uppercase;
+  padding:9px 16px; border:1px solid var(--red); color:var(--red);
+  text-decoration:none; display:inline-block; transition:all .12s;
+}
+.ticket-link:hover { background:var(--red); color:var(--paper); }
+.ticket-link.past { border-color:#1e1e1e; color:#2a2a2a; pointer-events:none; }
+
+/* gig plakát mini */
+.gig-poster {
+  display:grid; grid-template-columns:90px 1fr 160px 110px;
+  gap:24px; align-items:center;
+  padding:0; border-bottom:1px solid #1a1a1a; overflow:hidden;
+  position:relative; transition:background .12s;
+}
+.gig-poster:hover { background:rgba(217,0,0,.04); }
+.gig-poster .poster-thumb {
+  height:80px; overflow:hidden;
+}
+.gig-poster .poster-thumb img {
+  width:100%; height:100%; object-fit:cover;
+  filter:grayscale(40%) brightness(.7);
+  transition:filter .3s;
+}
+.gig-poster:hover .poster-thumb img { filter:grayscale(0%) brightness(.85); }
+
+/* ── GALLERY ── */
+#gallery { background:var(--ink); }
+.gallery-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-template-rows:260px 260px;
+  gap:3px;
+}
+.gphoto { position:relative; overflow:hidden; cursor:crosshair; background:var(--grey); }
+.gphoto::after { content:''; position:absolute; inset:0; background:var(--red); opacity:0; transition:opacity .25s; }
+.gphoto:hover::after { opacity:.1; }
+.gphoto:nth-child(1) { grid-column:1/3; }
+.gphoto:nth-child(6) { grid-column:3/5; }
+.gphoto img {
+  width:100%; height:100%; object-fit:cover; display:block;
+  filter:grayscale(25%) contrast(1.1);
+  transition:transform .5s, filter .4s;
+}
+.gphoto:hover img { transform:scale(1.05); filter:grayscale(0%) contrast(1.05); }
+.gphoto-caption {
+  position:absolute; bottom:0; left:0; right:0; z-index:2;
+  padding:10px 14px;
+  background:linear-gradient(transparent, rgba(0,0,0,.7));
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:.65rem; letter-spacing:3px; text-transform:uppercase; color:rgba(255,255,255,.5);
+  opacity:0; transition:opacity .25s;
+}
+.gphoto:hover .gphoto-caption { opacity:1; }
+
+/* ── CONTACT ── */
+#contact { background:var(--paper); color:var(--ink); }
+#contact .s-label { color:#b00; }
+#contact h2 { color:var(--ink); }
+#contact .rule { background:var(--ink); }
+.contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:72px; }
+.contact-left p { font-size:.93rem; line-height:1.8; color:#777; margin-bottom:36px; }
+.contact-item {
+  display:flex; align-items:center; gap:16px; padding:15px 0;
+  border-bottom:1px solid #ddd; text-decoration:none; color:var(--ink); transition:opacity .15s;
+}
+.contact-item:hover { opacity:.45; }
+.contact-icon {
+  width:36px; height:36px; background:var(--ink); flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Barlow Condensed',sans-serif; font-size:.68rem; letter-spacing:1px; color:var(--paper);
+}
+.contact-text { font-family:'Barlow Condensed',sans-serif; font-size:1rem; letter-spacing:2px; text-transform:uppercase; }
+.contact-form { display:flex; flex-direction:column; gap:12px; }
+input[type=text], input[type=email], textarea {
+  width:100%; padding:13px 14px;
+  background:transparent; border:none; border-bottom:2px solid #ccc;
+  color:var(--ink); font-family:'Courier Prime',monospace; font-size:.93rem;
+  outline:none; transition:border-color .15s;
+}
+input:focus, textarea:focus { border-bottom-color:var(--ink); }
+input::placeholder, textarea::placeholder { color:#bbb; }
+textarea { resize:none; height:110px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.submit {
+  align-self:flex-start; font-family:'Black Han Sans',sans-serif;
+  font-size:.88rem; letter-spacing:3px; text-transform:uppercase;
+  padding:15px 38px; background:var(--ink); color:var(--paper); border:none; cursor:pointer; transition:background .12s;
+}
+.submit:hover { background:var(--red); }
+
+/* ── FOOTER ── */
+footer {
+  background:var(--ink); border-top:2px solid #111;
+  padding:28px 60px;
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:24px;
+}
+.footer-brand { font-family:'Black Han Sans',sans-serif; font-size:1rem; letter-spacing:2px; color:var(--red); text-transform:uppercase; }
+.footer-copy { font-family:'Barlow Condensed',sans-serif; font-size:.7rem; letter-spacing:3px; text-transform:uppercase; color:#252525; text-align:center; }
+.footer-social { display:flex; gap:10px; justify-content:flex-end; }
+.footer-social a {
+  font-family:'Barlow Condensed',sans-serif; font-size:.68rem; letter-spacing:2px; text-transform:uppercase;
+  color:#2a2a2a; text-decoration:none; padding:7px 10px; border:1px solid #181818; transition:all .12s;
+}
+.footer-social a:hover { color:var(--paper); border-color:#3a3a3a; }
+
+/* ── REVEAL ── */
+.reveal { opacity:0; transform:translateY(22px); transition:opacity .7s, transform .7s; }
+.reveal.vis { opacity:1; transform:none; }
+
+/* ── MOBILE ── */
+@media (max-width:900px) {
+  nav { padding:0 20px; }
+  .nav-social { display:none; }
+  section { padding:64px 20px; }
+  .hero-content { padding:0 20px 60px; }
+  .bio-layout { grid-template-columns:1fr; gap:40px; }
+  .music-layout { grid-template-columns:1fr; }
+  .contact-grid { grid-template-columns:1fr; gap:40px; }
+  .gig, .gig-poster { grid-template-columns:70px 1fr; }
+  .gcity, .gticket { display:none; }
+  .gallery-grid { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+  .gphoto:nth-child(1), .gphoto:nth-child(6) { grid-column:auto; }
+  .gallery-grid .gphoto { height:160px; }
+  footer { grid-template-columns:1fr; text-align:center; }
+  .footer-social { justify-content:center; }
+}
+@media (max-width:580px) {
+  .nav-links { display:none; }
+  h1 { letter-spacing:-2px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">HRB</div>
+  <ul class="nav-links">
+    <li><a href="#bio">Bio</a></li>
+    <li><a href="#music">Muzika</a></li>
+    <li><a href="#zine">Nové songy</a></li>
+    <li><a href="#listen">Poslechni</a></li>
+    <li><a href="#gallery">Galerie</a></li>
+    <li><a href="#contact">Kontakt</a></li>
+  </ul>
+  <div class="nav-social">
+    <a href="https://www.facebook.com/Hemeroidi" target="_blank">FB</a>
+    <a href="https://www.instagram.com/kolika74/" target="_blank">IG</a>
+    <a href="https://open.spotify.com/album/2WeXCOOVJETf5mqNtLFdFq" target="_blank">Spotify</a>
+    <a href="https://listen.tidal.com/album/338869346" target="_blank">Tidal</a>
+    <a href="https://www.youtube.com/channel/UCMqOwJhuoNY7-HlAONE-3vw" target="_blank">YT</a>
+  </div>
+</nav>
+
+<!-- HERO — foto kapely jako background -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-slice"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Praha · Classic Punk · od 2019</div>
+    <h1>
+      Hemeroid <em>Revival</em>
+      <small>Band</small>
+    </h1>
+    <p class="hero-tagline">
+      <strong>Rytmické pozitivní těleso s prvky pražského slangu.</strong><br>
+      Revival nikdy neexistující kapely. Hraj a nebo umři.
+    </p>
+    <div class="hero-cta">
+      <a href="#gigs" class="btn btn-primary">Nadcházející koncerty</a>
+      <a href="#contact" class="btn btn-outline">Booking</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- TAPE -->
+<div class="tape">
+  <div class="tape-track">
+    <span>Hemeroid Revival Band</span><span>★</span>
+    <span>Praha Punk Since 2019</span><span>★</span>
+    <span>Rytmické Pozitivní Těleso</span><span>★</span>
+    <span>No Sellout</span><span>★</span>
+    <span>Raw & Loud</span><span>★</span>
+    <span>Hemeroid Revival Band</span><span>★</span>
+    <span>Praha Punk Since 2019</span><span>★</span>
+    <span>Rytmické Pozitivní Těleso</span><span>★</span>
+    <span>No Sellout</span><span>★</span>
+    <span>Raw & Loud</span><span>★</span>
+  </div>
+</div>
+
+<!-- BIO -->
+<section id="bio">
+  <div class="s-label">O kapele</div>
+  <h2>Kdo jsme</h2>
+  <div class="rule"></div>
+  <div class="bio-layout reveal">
+    <div class="bio-body">
+      <p>
+        Kapela <strong>Hemeroid Revival Band</strong> vznikla tak nějak dávno jako revival nikdy neexistující kapely — podle hesla:
+      </p>
+      <blockquote>
+        „Když chceš bejt slavnej, musí někdo založit tvůj revival.<br>
+        Když ho nikdo nezaloží, udělej to sám."
+      </blockquote>
+      <p>
+        Zpočátku jako zájmová činnost zakládajících členů, která neměla ambice překročit práh zkušebny a měla navázat na hudební zkušenosti členů z ranného mládí.
+      </p>
+      <p>
+        Kapela má převážně vlastní repertoár s prvky pražského slangu dle inspirace životem jejich přátel a toho všeho co jde zrovna kolem&nbsp;.&nbsp;.&nbsp;.
+      </p>
+    </div>
+    <!-- skutečná fotka kapely -->
+    <div class="bio-photo">
+      <img
+        src="https://static.wixstatic.com/media/b43fa3_621b7810feb54d02b78af02d5280e22b~mv2.jpg"
+        alt="Hemeroid Revival Band — celá kapela"
+        loading="lazy"
+      >
+      <div class="members" style="margin-top:3px;">
+        <div class="member">
+          <div class="member-num">01</div>
+          <div><div class="member-name">TomX</div><div class="member-role">Kytara · Zpěv · Zakladatel</div></div>
+        </div>
+        <div class="member">
+          <div class="member-num">02</div>
+          <div><div class="member-name">Blažena</div><div class="member-role">Basa</div></div>
+        </div>
+        <div class="member">
+          <div class="member-num">03</div>
+          <div><div class="member-name">Jarda</div><div class="member-role">Bicí</div></div>
+        </div>
+        <div class="member">
+          <div class="member-num">04</div>
+          <div><div class="member-name">Gozer</div><div class="member-role">Plukovník</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MUSIC -->
+<section id="music">
+  <div class="s-label">Diskografie</div>
+  <h2>Muzika</h2>
+  <div class="rule"></div>
+  <div class="music-layout reveal">
+    <div class="album-card" data-year="2023">
+      <div style="display:flex; gap:24px; align-items:flex-start; margin-bottom:28px;">
+        <img src="https://static.wixstatic.com/media/b43fa3_13401dc373e04e30b59e850414a0bc49~mv2.jpeg"
+          alt="Hemeroid Revival Band album cover"
+          style="width:90px; height:90px; object-fit:cover; flex-shrink:0; filter:grayscale(15%);">
+        <div>
+          <div class="album-label">Album · 2023</div>
+          <div class="album-title">Hemeroid Revival Band</div>
+        </div>
+      </div>
+      <ul class="tracklist">
+        <li class="track"><span class="tnum">01</span><span class="tname">Digitální</span></li>
+        <li class="track"><span class="tnum">02</span><span class="tname">Hjundaj</span><span class="tdur">3:38</span></li>
+        <li class="track"><span class="tnum">03</span><span class="tname">Debil</span></li>
+        <li class="track"><span class="tnum">04</span><span class="tname">Co je?!</span></li>
+        <li class="track"><span class="tnum">05</span><span class="tname">Duše</span></li>
+        <li class="track"><span class="tnum">06</span><span class="tname">Anonymní</span></li>
+        <li class="track"><span class="tnum">07</span><span class="tname">Tak už mě přestaň srát!</span></li>
+        <li class="track"><span class="tnum">08</span><span class="tname">Zhulená</span></li>
+        <li class="track"><span class="tnum">09</span><span class="tname">Kladivo</span></li>
+        <li class="track"><span class="tnum">10</span><span class="tname">Kikina</span></li>
+        <li class="track"><span class="tnum">11</span><span class="tname">Snědenej krám</span></li>
+        <li class="track"><span class="tnum">12</span><span class="tname">Nechci!</span></li>
+        <li class="track"><span class="tnum">13</span><span class="tname">Zbytečnej chlap</span></li>
+        <li class="track"><span class="tnum">14</span><span class="tname">Vona má ráda mý fáro</span></li>
+        <li class="track"><span class="tnum">15</span><span class="tname">Další den</span></li>
+        <li class="track"><span class="tnum">16</span><span class="tname">Plichta</span></li>
+      </ul>
+      <div class="streaming-links">
+        <a class="stream-btn" href="https://open.spotify.com/album/2WeXCOOVJETf5mqNtLFdFq" target="_blank">Spotify</a>
+        <a class="stream-btn" href="https://music.apple.com/cz/album/hemeroid-revival-band/1724156903" target="_blank">Apple Music</a>
+        <a class="stream-btn" href="https://listen.tidal.com/album/338869346" target="_blank">Tidal</a>
+        <a class="stream-btn" href="https://www.youtube.com/channel/UCMqOwJhuoNY7-HlAONE-3vw" target="_blank">YouTube</a>
+      </div>
+    </div>
+    <div class="album-card" data-year="" style="background:#0d0d0d; display:flex; flex-direction:column; justify-content:center; align-items:flex-start;">
+      <div class="album-label" style="color:#1e1e1e;">Příští album?</div>
+      <div class="album-title" style="color:#181818;">???</div>
+      <p style="color:#1e1e1e; font-size:.8rem; line-height:1.8; margin-top:16px;">
+        Chystáte nové album?<br>Zkopíruj blok vlevo a doplň obsah.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ZINE – NOVÉ SONGY -->
+<section id="zine" style="background:var(--ink); padding:0;">
+  <div style="padding:80px 60px 48px; border-bottom:2px solid #1a1a1a; display:flex; align-items:flex-end; justify-content:space-between; gap:40px; flex-wrap:wrap;">
+    <div>
+      <div class="s-label">Nové songy</div>
+      <h2 style="margin-bottom:0;">Čerstvý<br>Materiál</h2>
+      <p style="margin-top:16px; font-size:.88rem; line-height:1.7; color:#555; max-width:380px;">Nové songy rovnou z rehearsalu. Každý dostane vlastní stránku — text, grafika, vibe.</p>
+    </div>
+    <div id="zine-count" style="font-family:'Black Han Sans',sans-serif; font-size:5rem; color:#111; letter-spacing:-3px; line-height:1; text-align:right; flex-shrink:0;"><span style="color:var(--red);">—</span><br>songy</div>
+  </div>
+  <div id="zine-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:0;"></div>
+</section>
+
+<!-- ZINE MODAL -->
+<div id="zine-modal-overlay" style="position:fixed; inset:0; z-index:900; background:rgba(0,0,0,0.93); display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .25s;">
+  <div id="zine-modal-box" style="background:var(--paper); color:var(--ink); max-width:700px; width:92%; max-height:88vh; overflow-y:auto; position:relative; transform:translateY(20px); transition:transform .25s;">
+    <div id="zine-modal-art" style="width:100%; height:160px; overflow:hidden; position:relative; flex-shrink:0;"></div>
+    <div style="padding:36px 48px 48px; position:relative;">
+      <button onclick="closeZineModal()" style="position:absolute; top:16px; right:20px; font-family:'Black Han Sans',sans-serif; font-size:1.1rem; background:none; border:none; cursor:pointer; color:rgba(0,0,0,0.2);">✕</button>
+      <div id="zine-modal-tag" style="font-family:'Barlow Condensed',sans-serif; font-size:.7rem; letter-spacing:5px; text-transform:uppercase; color:var(--red); margin-bottom:10px;"></div>
+      <div id="zine-modal-title" style="font-family:'Black Han Sans',sans-serif; font-size:2.8rem; text-transform:uppercase; letter-spacing:-2px; line-height:.9; margin-bottom:24px;"></div>
+      <div style="width:36px; height:3px; background:var(--ink); margin-bottom:28px;"></div>
+      <div id="zine-modal-text" style="font-size:.93rem; line-height:2.1; white-space:pre-line; color:#444; font-family:'Courier Prime',monospace;"></div>
+    </div>
+  </div>
+</div>
+
+<style>
+@keyframes taperun { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.zcard { position:relative; min-height:520px; display:flex; flex-direction:column; justify-content:flex-end; padding:40px; border:1px solid #111; overflow:hidden; cursor:pointer; transition:transform .22s, box-shadow .22s; }
+.zcard:hover { transform:scale(0.983); box-shadow:inset 0 0 0 2px var(--red); }
+.zcard-art { position:absolute; inset:0; z-index:0; }
+.zcard-art svg { width:100%; height:100%; }
+.zcard-fade { position:absolute; inset:0; z-index:1; }
+.zcard-num  { position:absolute; top:28px; left:40px; font-family:'Barlow Condensed',sans-serif; font-size:.68rem; letter-spacing:5px; text-transform:uppercase; z-index:2; }
+.zcard-tag  { font-family:'Barlow Condensed',sans-serif; font-size:.68rem; letter-spacing:5px; text-transform:uppercase; margin-bottom:10px; position:relative; z-index:2; }
+.zcard-title{ font-family:'Black Han Sans',sans-serif; font-size:clamp(2rem,4vw,3rem); text-transform:uppercase; line-height:.88; letter-spacing:-2px; position:relative; z-index:2; }
+.zcard-ukazka{ margin-top:18px; font-size:.86rem; line-height:1.9; font-style:italic; padding-left:14px; position:relative; z-index:2; font-family:'Courier Prime',monospace; }
+.zcard-more { margin-top:22px; font-family:'Barlow Condensed',sans-serif; font-size:.7rem; letter-spacing:3px; text-transform:uppercase; border-bottom:1px solid; padding-bottom:2px; display:inline-block; position:relative; z-index:2; }
+.zcard-light { background:var(--paper); color:var(--ink); }
+.zcard-light .zcard-num { color:#bbb; } .zcard-light .zcard-tag { color:var(--red); } .zcard-light .zcard-title { color:var(--ink); }
+.zcard-light .zcard-ukazka { color:#777; border-left:2px solid var(--red); } .zcard-light .zcard-more { color:var(--ink); border-color:var(--ink); }
+.zcard-light .zcard-fade { background:linear-gradient(to top, var(--paper) 40%, rgba(240,236,226,0.3) 100%); }
+.zcard-red { background:var(--red); }
+.zcard-red .zcard-num { color:rgba(0,0,0,0.3); } .zcard-red .zcard-tag { color:rgba(0,0,0,0.5); } .zcard-red .zcard-title { color:var(--ink); }
+.zcard-red .zcard-ukazka { color:rgba(0,0,0,0.65); border-left:2px solid rgba(0,0,0,0.25); } .zcard-red .zcard-more { color:var(--ink); border-color:rgba(0,0,0,0.3); }
+.zcard-red .zcard-fade { background:linear-gradient(to top, var(--red) 40%, rgba(217,0,0,0.15) 100%); }
+.zcard-yellow { background:var(--ink); }
+.zcard-yellow .zcard-num { color:#252525; } .zcard-yellow .zcard-tag { color:var(--yellow); } .zcard-yellow .zcard-title { color:var(--paper); }
+.zcard-yellow .zcard-ukazka { color:#666; border-left:2px solid var(--yellow); } .zcard-yellow .zcard-more { color:var(--yellow); border-color:#333; }
+.zcard-yellow .zcard-fade { background:linear-gradient(to top, var(--ink) 55%, rgba(8,8,8,0.05) 100%); }
+.zcard-dark { background:#0b0b0b; border-color:#1a1a1a; }
+.zcard-dark .zcard-num { color:#222; } .zcard-dark .zcard-tag { color:var(--red); } .zcard-dark .zcard-title { color:var(--paper); }
+.zcard-dark .zcard-ukazka { color:#555; border-left:2px solid #282828; } .zcard-dark .zcard-more { color:#444; border-color:#222; }
+.zcard-dark:hover .zcard-more { color:var(--red); border-color:var(--red); }
+.zcard-dark .zcard-fade { background:linear-gradient(to top, #0b0b0b 55%, rgba(11,11,11,0.05) 100%); }
+@media(max-width:700px) { #zine-grid{grid-template-columns:1fr!important;} .zcard{min-height:420px;} }
+</style>
+
+<script>
+/* ── ZINE SVG GRAFIKA ── */
+
+function svgLight(letter) {
+  // Světlá karta: velké písmeno + šikmé linky + červený kříž v rohu + rámec
+  return '<svg viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">'
+    + '<defs>'
+    + '<pattern id="hL" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+    + '<line x1="0" y1="0" x2="0" y2="18" stroke="rgba(0,0,0,0.04)" stroke-width="1"/>'
+    + '</pattern>'
+    + '</defs>'
+    + '<rect width="600" height="520" fill="url(#hL)"/>'
+    // Velké písmeno uprostřed
+    + '<text x="320" y="480" font-family="Black Han Sans,sans-serif" font-size="520" fill="rgba(0,0,0,0.065)" text-anchor="middle" letter-spacing="-20">' + letter + '</text>'
+    // Červený kříž vlevo nahoře (punk X)
+    + '<line x1="20" y1="20" x2="72" y2="72" stroke="#d90000" stroke-width="3.5"/>'
+    + '<line x1="72" y1="20" x2="20" y2="72" stroke="#d90000" stroke-width="3.5"/>'
+    // Tenký vnitřní rámec
+    + '<rect x="2" y="2" width="596" height="516" fill="none" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>'
+    // Dvě diagonální čáry přes celou kartu
+    + '<line x1="0" y1="520" x2="200" y2="0" stroke="rgba(0,0,0,0.04)" stroke-width="1.5"/>'
+    + '<line x1="600" y1="0" x2="400" y2="520" stroke="rgba(0,0,0,0.04)" stroke-width="1.5"/>'
+    // Červená linka dole
+    + '<rect x="0" y="510" width="120" height="4" fill="#d90000" opacity="0.6"/>'
+    + '</svg>';
+}
+
+function svgRed(word) {
+  var w = word.substring(0, 8).toUpperCase();
+  // Červená karta: terč/zaměřovač + otočený text + anarcho hvězda
+  return '<svg viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">'
+    // Terč vpravo nahoře
+    + '<circle cx="520" cy="100" r="280" fill="none" stroke="rgba(0,0,0,0.09)" stroke-width="1.5"/>'
+    + '<circle cx="520" cy="100" r="200" fill="none" stroke="rgba(0,0,0,0.1)" stroke-width="1.5"/>'
+    + '<circle cx="520" cy="100" r="130" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="1.5"/>'
+    + '<circle cx="520" cy="100" r="65"  fill="none" stroke="rgba(0,0,0,0.16)" stroke-width="2"/>'
+    + '<circle cx="520" cy="100" r="18"  fill="rgba(0,0,0,0.22)"/>'
+    // Kříž zaměřovače
+    + '<line x1="240" y1="100" x2="800" y2="100" stroke="rgba(0,0,0,0.07)" stroke-width="1"/>'
+    + '<line x1="520" y1="-180" x2="520" y2="380" stroke="rgba(0,0,0,0.07)" stroke-width="1"/>'
+    // Otočený text dole
+    + '<text x="30" y="430" font-family="Black Han Sans,sans-serif" font-size="72" fill="rgba(0,0,0,0.11)" transform="rotate(-5 30 430)" letter-spacing="2">' + w + '</text>'
+    // Stencil tečky (sprej efekt)
+    + '<g opacity="0.12">'
+    + '<circle cx="140" cy="200" r="2"/><circle cx="155" cy="210" r="1.5"/><circle cx="130" cy="220" r="1"/>'
+    + '<circle cx="160" cy="195" r="1.5"/><circle cx="145" cy="225" r="2"/><circle cx="125" cy="205" r="1"/>'
+    + '<circle cx="170" cy="215" r="1.5"/><circle cx="135" cy="230" r="2"/>'
+    + '</g>'
+    + '</svg>';
+}
+
+function svgYellow(word) {
+  // Žlutá karta: ekvalizér (sloupce) + waveform + opakující se text
+  var bars = '';
+  var heights = [80, 120, 60, 160, 100, 140, 70, 110, 90, 150, 80, 130, 60, 170, 95];
+  for (var i = 0; i < heights.length; i++) {
+    var h = heights[i];
+    var x = 20 + i * 38;
+    bars += '<rect x="' + x + '" y="' + (300 - h) + '" width="22" height="' + h + '" fill="rgba(240,208,0,0.12)" rx="2"/>';
+  }
+  // Waveform čára
+  var wave = 'M 0 180';
+  for (var j = 0; j <= 600; j += 30) {
+    var amp = 18 + (j % 90) / 3;
+    wave += ' Q ' + (j + 15) + ' ' + (180 - amp) + ' ' + (j + 30) + ' 180';
+  }
+  return '<svg viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">'
+    // Tečkovaný rastr
+    + '<defs><pattern id="dotsY" width="28" height="28" patternUnits="userSpaceOnUse">'
+    + '<circle cx="14" cy="14" r="1.4" fill="rgba(240,208,0,0.1)"/>'
+    + '</pattern></defs>'
+    + '<rect width="600" height="520" fill="url(#dotsY)"/>'
+    // Ekvalizérové sloupce
+    + bars
+    // Waveform
+    + '<path d="' + wave + '" fill="none" stroke="rgba(240,208,0,0.18)" stroke-width="2.5"/>'
+    // Žlutá horizontální páska
+    + '<rect x="0" y="46" width="600" height="28" fill="rgba(240,208,0,0.1)"/>'
+    + '<line x1="0" y1="46" x2="600" y2="46" stroke="rgba(240,208,0,0.3)" stroke-width="1"/>'
+    + '<line x1="0" y1="74" x2="600" y2="74" stroke="rgba(240,208,0,0.15)" stroke-width="1"/>'
+    // Velký text vpravo
+    + '<text x="580" y="510" font-family="Black Han Sans,sans-serif" font-size="260" fill="rgba(240,208,0,0.05)" text-anchor="end">'
+    + word.substring(0, 4).toUpperCase() + '</text>'
+    + '</svg>';
+}
+
+function svgDark(seed) {
+  // Tmavá karta: šikmá mřížka + noise pixely + červené číslo + "škrábnutí"
+  var noise = '';
+  for (var i = 0; i < 60; i++) {
+    var nx = (seed * 41 + i * 103) % 580;
+    var ny = (seed * 67 + i * 79) % 500;
+    var ns = 1 + (seed + i) % 3;
+    noise += '<rect x="' + nx + '" y="' + ny + '" width="' + ns + '" height="' + ns + '" fill="rgba(255,255,255,0.045)"/>';
+  }
+  // Škrábnutí (diagonální čáry různé délky)
+  var scratches = '';
+  var scratchData = [[20, 300, 80, 260], [90, 340, 130, 310], [40, 380, 100, 350], [200, 280, 240, 255]];
+  for (var s = 0; s < scratchData.length; s++) {
+    var sd = scratchData[s];
+    scratches += '<line x1="' + sd[0] + '" y1="' + sd[1] + '" x2="' + sd[2] + '" y2="' + sd[3] + '" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>';
+  }
+  return '<svg viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">'
+    + '<defs><pattern id="gD' + seed + '" width="36" height="36" patternUnits="userSpaceOnUse">'
+    + '<line x1="36" y1="0" x2="0" y2="36" stroke="rgba(255,255,255,0.018)" stroke-width="1"/>'
+    + '</pattern></defs>'
+    + '<rect width="600" height="520" fill="url(#gD' + seed + ')"/>'
+    + noise
+    + scratches
+    // Velké červené číslo
+    + '<text x="590" y="460" font-family="Black Han Sans,sans-serif" font-size="380" fill="rgba(217,0,0,0.05)" text-anchor="end">' + String(seed + 1).padStart(2, '0') + '</text>'
+    // Šikmá červená čára
+    + '<line x1="0" y1="0" x2="180" y2="520" stroke="rgba(217,0,0,0.07)" stroke-width="2"/>'
+    // Červený čtverec vlevo nahoře (roh)
+    + '<rect x="0" y="0" width="8" height="60" fill="rgba(217,0,0,0.4)"/>'
+    + '<rect x="0" y="0" width="60" height="8" fill="rgba(217,0,0,0.4)"/>'
+    + '</svg>';
+}
+
+function svgModal(styl, nazev) {
+  var configs = {
+    light:  { bg: '#f0ece2', fg: 'rgba(0,0,0,0.06)',    accent: '#d90000' },
+    red:    { bg: '#d90000', fg: 'rgba(0,0,0,0.1)',     accent: 'rgba(0,0,0,0.3)' },
+    yellow: { bg: '#f0d000', fg: 'rgba(0,0,0,0.08)',    accent: 'rgba(0,0,0,0.25)' },
+    dark:   { bg: '#0b0b0b', fg: 'rgba(217,0,0,0.06)', accent: '#d90000' }
+  };
+  var c = configs[styl] || configs.dark;
+  var rep = (nazev.toUpperCase() + '   ').repeat(6);
+  return '<svg viewBox="0 0 700 140" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">'
+    + '<rect width="700" height="140" fill="' + c.bg + '"/>'
+    + '<text y="120" font-family="Black Han Sans,sans-serif" font-size="110" fill="' + c.fg + '" letter-spacing="-2">' + rep + '</text>'
+    + '<rect x="0" y="132" width="700" height="3" fill="' + c.accent + '" opacity="0.5"/>'
+    + '</svg>';
+}
+
+
+(function(){
+  var STYLY=['light','red','yellow','dark'];
+  function renderZine(){
+    if(typeof SONGY==='undefined') return;
+    var grid=document.getElementById('zine-grid');
+    var cnt=document.querySelector('#zine-count span');
+    if(cnt) cnt.textContent=String(SONGY.length).padStart(2,'0');
+    grid.innerHTML='';
+    SONGY.forEach(function(s,i){
+      var styl=STYLY[i%STYLY.length];
+      var art='';
+      if(styl==='light')       art=svgLight(s.nazev[0]||'S');
+      else if(styl==='red')    art=svgRed(s.nazev);
+      else if(styl==='yellow') art=svgYellow(s.nazev);
+      else                     art=svgDark(i);
+      var card=document.createElement('div');
+      card.className='zcard zcard-'+styl;
+      card.innerHTML='<div class="zcard-art">'+art+'</div>'
+        +'<div class="zcard-fade"></div>'
+        +'<div class="zcard-num">№ '+s.cislo+'</div>'
+        +'<div class="zcard-tag">Nový song · '+s.rok+'</div>'
+        +'<div class="zcard-title">'+s.nazev+'</div>'
+        +'<div class="zcard-ukazka">'+s.ukazka+'</div>'
+        +'<span class="zcard-more">Celý text →</span>';
+      card.addEventListener('click',(function(song,st){return function(){openZineModal(song,st);};})(s,styl));
+      grid.appendChild(card);
+    });
+  }
+  if(typeof SONGY!=='undefined') renderZine();
+  else document.addEventListener('DOMContentLoaded',function(){setTimeout(renderZine,80);});
+})();
+
+function openZineModal(s,styl){
+  document.getElementById('zine-modal-tag').textContent='№ '+s.cislo+' · Nový song · '+s.rok;
+  document.getElementById('zine-modal-title').textContent=s.nazev;
+  document.getElementById('zine-modal-text').textContent=s.text;
+  document.getElementById('zine-modal-art').innerHTML=svgModal(styl,s.nazev);
+  var ov=document.getElementById('zine-modal-overlay');
+  var box=document.getElementById('zine-modal-box');
+  ov.style.opacity='1'; ov.style.pointerEvents='all';
+  box.style.transform='translateY(0)';
+  document.body.style.overflow='hidden';
+  ov.onclick=function(e){if(e.target===ov)closeZineModal();};
+}
+function closeZineModal(){
+  var ov=document.getElementById('zine-modal-overlay');
+  var box=document.getElementById('zine-modal-box');
+  ov.style.opacity='0'; ov.style.pointerEvents='none';
+  box.style.transform='translateY(20px)';
+  document.body.style.overflow='';
+}
+</script>
+
+<!-- LISTEN -->
+<section id="listen" style="background:var(--red); padding:100px 60px; position:relative; overflow:hidden;">
+
+  <!-- velké pozadí písmeno -->
+  <div style="position:absolute; right:-40px; top:-60px; font-family:'Black Han Sans',sans-serif; font-size:28rem; color:rgba(0,0,0,0.08); line-height:1; user-select:none; pointer-events:none;">
+    ▶
+  </div>
+
+  <div style="position:relative; z-index:1;">
+    <div class="s-label" style="color:rgba(0,0,0,0.4);">Streaming</div>
+    <h2 style="color:var(--ink); margin-bottom:16px;">Poslechni nás</h2>
+    <p style="font-family:'Barlow Condensed',sans-serif; font-size:1.1rem; letter-spacing:2px; text-transform:uppercase; color:rgba(0,0,0,0.5); margin-bottom:56px;">
+      16 songů · Album 2023 · Dostupné všude
+    </p>
+
+    <div class="reveal" style="display:grid; grid-template-columns:repeat(4,1fr); gap:3px;">
+
+      <a href="https://open.spotify.com/album/2WeXCOOVJETf5mqNtLFdFq" target="_blank"
+        style="background:var(--ink); padding:36px 28px; text-decoration:none; display:flex; flex-direction:column; justify-content:space-between; min-height:180px; transition:background .15s; border:1px solid #0a0a0a;"
+        onmouseover="this.style.background='#111'" onmouseout="this.style.background='var(--ink)'">
+        <div style="font-family:'Black Han Sans',sans-serif; font-size:1.8rem; color:var(--paper); letter-spacing:-1px;">Spotify</div>
+        <div style="font-family:'Barlow Condensed',sans-serif; font-size:.72rem; letter-spacing:3px; text-transform:uppercase; color:#1DB954;">
+          Poslouchat →
+        </div>
+      </a>
+
+      <a href="https://music.apple.com/cz/album/hemeroid-revival-band/1724156903" target="_blank"
+        style="background:var(--ink); padding:36px 28px; text-decoration:none; display:flex; flex-direction:column; justify-content:space-between; min-height:180px; transition:background .15s; border:1px solid #0a0a0a;"
+        onmouseover="this.style.background='#111'" onmouseout="this.style.background='var(--ink)'">
+        <div style="font-family:'Black Han Sans',sans-serif; font-size:1.8rem; color:var(--paper); letter-spacing:-1px;">Apple<br>Music</div>
+        <div style="font-family:'Barlow Condensed',sans-serif; font-size:.72rem; letter-spacing:3px; text-transform:uppercase; color:#fc3c44;">
+          Poslouchat →
+        </div>
+      </a>
+
+      <a href="https://listen.tidal.com/album/338869346" target="_blank"
+        style="background:var(--ink); padding:36px 28px; text-decoration:none; display:flex; flex-direction:column; justify-content:space-between; min-height:180px; transition:background .15s; border:1px solid #0a0a0a;"
+        onmouseover="this.style.background='#111'" onmouseout="this.style.background='var(--ink)'">
+        <div style="font-family:'Black Han Sans',sans-serif; font-size:1.8rem; color:var(--paper); letter-spacing:-1px;">Tidal</div>
+        <div style="font-family:'Barlow Condensed',sans-serif; font-size:.72rem; letter-spacing:3px; text-transform:uppercase; color:#00ffff;">
+          Poslouchat →
+        </div>
+      </a>
+
+      <a href="https://www.youtube.com/channel/UCMqOwJhuoNY7-HlAONE-3vw" target="_blank"
+        style="background:var(--ink); padding:36px 28px; text-decoration:none; display:flex; flex-direction:column; justify-content:space-between; min-height:180px; transition:background .15s; border:1px solid #0a0a0a;"
+        onmouseover="this.style.background='#111'" onmouseout="this.style.background='var(--ink)'">
+        <div style="font-family:'Black Han Sans',sans-serif; font-size:1.8rem; color:var(--paper); letter-spacing:-1px;">You<br>Tube</div>
+        <div style="font-family:'Barlow Condensed',sans-serif; font-size:.72rem; letter-spacing:3px; text-transform:uppercase; color:#ff0000;">
+          Sledovat →
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY — skutečné fotky z webu -->
+<section id="gallery">
+  <div class="s-label">Fotografie</div>
+  <h2>Galerie</h2>
+  <div class="rule"></div>
+  <div class="gallery-grid reveal">
+
+    <div class="gphoto">
+      <img src="https://static.wixstatic.com/media/b43fa3_07848c110bf14f6d935cc947c6fd858f~mv2.jpg" alt="Hemeroid Revival Band živě" loading="lazy">
+      <div class="gphoto-caption">Živák</div>
+    </div>
+
+    <div class="gphoto">
+      <img src="https://static.wixstatic.com/media/b43fa3_a0cdabc5d5e14959b359f9db7f6ea1f7~mv2.jpg" alt="Kapela" loading="lazy">
+      <div class="gphoto-caption">Kapela</div>
+    </div>
+
+    <div class="gphoto">
+      <img src="https://static.wixstatic.com/media/b43fa3_906b062704474f6daffc0b1ee87ef2f6~mv2.jpeg" alt="Hemeroid Revival Band" loading="lazy">
+    </div>
+
+    <div class="gphoto">
+      <img src="https://static.wixstatic.com/media/b43fa3_9f8246baaa69476a8500973c9d2e88be~mv2.jpg" alt="Hemeroid Revival Band" loading="lazy">
+    </div>
+
+    <div class="gphoto">
+      <img src="https://static.wixstatic.com/media/b43fa3_5cc5a56d94ed453a89cf10ab22566afc~mv2.jpg" alt="Hemeroid Revival Band" loading="lazy">
+      <div class="gphoto-caption">Dawe</div>
+    </div>
+
+    <div class="gphoto">
+      <img src="https://static.wixstatic.com/media/b43fa3_164f925facfe47ada6e5330562f3f775~mv2.jpeg" alt="Hemeroid Revival Band živě" loading="lazy">
+      <div class="gphoto-caption">Živák</div>
+    </div>
+
+    <div class="gphoto">
+      <img src="https://static.wixstatic.com/media/b43fa3_de695b5df5c640029a294bfa85f5ea40~mv2.jpg" alt="Hemeroid Revival Band" loading="lazy">
+    </div>
+
+    <div class="gphoto">
+      <img src="https://static.wixstatic.com/media/b43fa3_4ea24e6dca3e4b96801228e8f64df50d~mv2.jpg" alt="Hemeroid Revival Band" loading="lazy">
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="s-label">Booking & kontakt</div>
+  <h2>Napiš nám</h2>
+  <div class="rule"></div>
+  <div class="contact-grid reveal">
+    <div class="contact-left">
+      <p>Praha. Zájem o booking, press kit nebo jen chceš vědět kdy hrajeme? Ozvěte se. Hrajeme kluby, festivaly i místa, kde se normálně nehraje.</p>
+      <a class="contact-item" href="/cdn-cgi/l/email-protection#5f373a323a2d30363b2d3a2936293e331f38323e3633713c3032">
+        <span class="contact-icon">@</span>
+        <span class="contact-text"><span class="__cf_email__" data-cfemail="3f575a525a4d50565b4d5a4956495e537f58525e5653115c5052">[email&#160;protected]</span></span>
+      </a>
+      <a class="contact-item" href="tel:+420603196564">
+        <span class="contact-icon">☎</span>
+        <span class="contact-text">+420 603 196 564</span>
+      </a>
+      <a class="contact-item" href="https://www.facebook.com/Hemeroidi" target="_blank">
+        <span class="contact-icon">fb</span>
+        <span class="contact-text">Facebook / Hemeroidi</span>
+      </a>
+      <a class="contact-item" href="https://www.instagram.com/kolika74/" target="_blank">
+        <span class="contact-icon">ig</span>
+        <span class="contact-text">Instagram / kolika74</span>
+      </a>
+      <a class="contact-item" href="https://open.spotify.com/album/2WeXCOOVJETf5mqNtLFdFq" target="_blank">
+        <span class="contact-icon">sp</span>
+        <span class="contact-text">Spotify</span>
+      </a>
+      <a class="contact-item" href="https://www.youtube.com/channel/UCMqOwJhuoNY7-HlAONE-3vw" target="_blank">
+        <span class="contact-icon">yt</span>
+        <span class="contact-text">YouTube</span>
+      </a>
+    </div>
+    <form class="contact-form" onsubmit="return false;">
+      <div class="form-row">
+        <input type="text" placeholder="Jméno">
+        <input type="email" placeholder="E-mail">
+      </div>
+      <input type="text" placeholder="Předmět — booking / press / jiné">
+      <textarea placeholder="Zpráva..."></textarea>
+      <button type="submit" class="submit">Odeslat →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Hemeroid Revival Band</div>
+  <div class="footer-copy">© 2026 · Praha · Pražský Punk od 2019</div>
+  <div class="footer-social">
+    <a href="https://www.facebook.com/Hemeroidi" target="_blank">FB</a>
+    <a href="https://www.instagram.com/kolika74/" target="_blank">IG</a>
+    <a href="https://open.spotify.com/album/2WeXCOOVJETf5mqNtLFdFq" target="_blank">Spotify</a>
+    <a href="https://music.apple.com/cz/album/hemeroid-revival-band/1724156903" target="_blank">Apple</a>
+    <a href="https://listen.tidal.com/album/338869346" target="_blank">Tidal</a>
+    <a href="https://www.youtube.com/channel/UCMqOwJhuoNY7-HlAONE-3vw" target="_blank">YT</a>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="songy.js"></script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><scrip
